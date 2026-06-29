@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Sidebar Layout</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #1e293b;
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+
+        /* Layout Container */
+        .container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 3;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Sidebar Style */
+        .sidebar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            min-width: 280px;
+        }
+
+        /* Sidebar Widget Base */
+        .widget {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .widget h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+        }
+
+        /* Widget: ข่าวล่าสุด & สินค้ายอดนิยม & เมนูลัด */
+        .widget ul {
+            list-style: none;
+        }
+
+        .widget ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .widget ul li a {
+            color: #475569;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .widget ul li a:hover {
+            color: #3b82f6;
+        }
+
+        /* Widget: ป้ายกำกับ (Tags) */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: #f1f5f9;
+            color: #64748b;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        /* Widget: ปฏิทินแบบง่าย */
+        .calendar-box {
+            text-align: center;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 6px;
+        }
+        #calendar-date {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #3b82f6;
+        }
+
+        /* Widget: ป้ายประชาสัมพันธ์ */
+        .promo-banner {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .promo-banner:hover {
+            transform: scale(1.02);
+        }
+
+        .promo-banner h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .promo-banner p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .promo-btn {
+            background: white;
+            color: #1d4ed8;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Website</h1>
+    </header>
+
+    <div class="container">
+        <main class="main-content">
+            <h2>เนื้อหาหลักของเว็บไซต์</h2>
+            <br>
+            <p>นี่คือส่วนแสดงเนื้อหาหลัก เช่น บทความ รายละเอียดสินค้า หรือข้อมูลที่คุณต้องการให้ผู้ใช้งานอ่านเป็นอันดับแรก...</p>
+        </main>
+
+        <aside class="sidebar">
+            
+            <div class="widget">
+                <h3>📰 ข่าวล่าสุด</h3>
+                <ul>
+                    <li><a href="#">• อัปเดตเทรนเทคโนโลยีปี 2026</a></li>
+                    <li><a href="#">• วิธีการดูแลระบบหลังบ้านของเว็บไซต์</a></li>
+                    <li><a href="#">• เปิดตัวฟีเจอร์ใหม่ใช้งานง่ายกว่าเดิม</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>📁 หมวดหมู่</h3>
+                <ul>
+                    <li><a href="#">ไลฟ์สไตล์ (12)</a></li>
+                    <li><a href="#">เทคโนโลยี (24)</a></li>
+                    <li><a href="#">การตลาดออนไลน์ (8)</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>🏷️ ป้ายกำกับ (Tags)</h3>
+                <div class="tag-cloud">
+                    <a href="#" class="tag">HTML</a>
+                    <a href="#" class="tag">CSS</a>
+                    <a href="#" class="tag">JavaScript</a>
+                    <a href="#" class="tag">WebDesign</a>
+                    <a href="#" class="tag">Coding</a>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>🔥 สินค้ายอดนิยม</h3>
+                <ul>
+                    <li><a href="#">🥇 คอร์สเรียนเขียนเว็บพื้นฐาน</a></li>
+                    <li><a href="#">🥈 Template เว็บไซต์สำเร็จรูป</a></li>
+                    <li><a href="#">🥉บริการ Hosting ความเร็วสูง</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>⚡ เมนูลัด</h3>
+                <ul>
+                    <li><a href="#">➜ วิธีการสั่งซื้อสินค้า</a></li>
+                    <li><a href="#">➜ แจ้งชำระเงิน</a></li>
+                    <li><a href="#">➜ ติดต่อเจ้าหน้าที่</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <h3>📅 ปฏิทินวันนี้</h3>
+                <div class="calendar-box">
+                    <div id="calendar-date">กำลังโหลดวันที่...</div>
+                    <small style="color: #64748b;">ตารางกิจกรรมประจำวัน</small>
+                </div>
+            </div>
+
+            <div class="promo-banner" onclick="alert('ยินดีด้วย! คุณได้รับโค้ดส่วนลด 10% : WEB2026')">
+                <h4>🎉 โปรโมชั่นพิเศษ!</h4>
+                <p>สมัครสมาชิกวันนี้ รับส่วนลดทันที 10% สำหรับทุกบริการ</p>
+                <button class="promo-btn">รับสิทธิ์เลย</button>
+            </div>
+
+        </aside>
+    </div>
+
+    <script>
+        // JS สำหรับดึงวันที่ปัจจุบันมาแสดงใน Widget ปฏิทินแบบ Auto
+        function updateCalendar() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date();
+            // แสดงผลเป็นภาษาไทย
+            document.getElementById('calendar-date').innerText = today.toLocaleDateString('th-TH', options);
+        }
+
+        // สั่งให้ทำงานเมื่อเปิดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', updateCalendar);
+    </script>
+</body>
+</html>
